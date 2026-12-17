@@ -20,8 +20,9 @@ test.describe('Segurança e publicação', () => {
 
     const script = html.match(/\/assets\/index-[\w-]+\.js/)?.[0];
     expect(script).toBeTruthy();
+    // Não existe .map: localmente dá 404; a Vercel responde 403. Nunca 200.
     const mapa = await request.get(`${script}.map`);
-    expect(mapa.status()).toBe(404);
+    expect([403, 404]).toContain(mapa.status());
   });
 
   test('endereço inexistente responde 404 com página própria', async ({ page }) => {
