@@ -1,4 +1,17 @@
 node_modules/
-package-lock.json
 dist/
-.astro/
+dist-ssr/
+.vercel/
+
+# Testes
+coverage/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Ambiente e editores
+.env
+.env.local
+.DS_Store
+.idea/
+.vscode/

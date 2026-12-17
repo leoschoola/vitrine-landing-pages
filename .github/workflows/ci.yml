@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+# Permissão mínima: o workflow só lê o código.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: Lint, tipos, unitários, build e E2E
+    # Versão fixa: o "latest" muda sem aviso e pode quebrar ferramentas (ex.: navegadores do Playwright).
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Tipos (TypeScript)
+        run: npm run typecheck
+      - name: Testes unitários (Vitest)
+        run: npm test
+      - name: Instala o navegador do Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Build de produção + E2E (desktop e celular, com os cabeçalhos do vercel.json)
+        run: npm run test:e2e

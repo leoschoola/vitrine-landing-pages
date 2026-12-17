@@ -1,6 +1,7 @@
 export type Category = 'comercio' | 'autonomo' | 'ferramenta' | 'arte';
 
 export interface Project {
+  /** Caminho da landing page publicada em public/<pasta>/index.html. */
   href: string;
   image: string;
   imageAlt: string;
@@ -8,9 +9,19 @@ export interface Project {
   name: string;
   description: string;
   category: Category;
+  /** Card de destaque (largura total, imagem ao lado do texto). */
   hero?: boolean;
-  imagePosition?: string;
+  /** Enquadra a foto pelo topo (rostos e retratos). Feito por classe CSS, sem style inline (CSP). */
+  imageTop?: boolean;
 }
+
+export const categories: ReadonlyArray<{ id: Category | 'todos'; label: string }> = [
+  { id: 'todos', label: 'Todos' },
+  { id: 'comercio', label: 'Comércio local' },
+  { id: 'autonomo', label: 'Autônomos' },
+  { id: 'ferramenta', label: 'Ferramentas' },
+  { id: 'arte', label: 'Arte' },
+];
 
 export const projects: Project[] = [
   {
@@ -57,7 +68,7 @@ export const projects: Project[] = [
     name: 'Isabela Moura',
     description: 'Estética editorial — a página vende o olhar da fotógrafa, não só o serviço.',
     category: 'autonomo',
-    imagePosition: 'center top',
+    imageTop: true,
   },
   {
     href: '/vet-camila-duarte/',
